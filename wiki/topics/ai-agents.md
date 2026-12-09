@@ -3,13 +3,14 @@ type: topic
 tags: [ai-agents]
 sources: [inside-the-software-factory, langchain-agent-development-lifecycle, atlan-adlc-vs-sdlc, google-automate-agent-lifecycle, lean4-formal-verification-for-engineers, self-improvement-memory-crsi, lovable-set-intelligence-free, cognition-40x-merged-prs, anatomy-of-effective-commerce-agents, ai-native-sdlc-playbook, mcpcurl-readme]
 created: 2026-11-14
-updated: 2026-11-23
+updated: 2026-12-09
 ---
 
 # AI Agents — map
 
 An **AI agent** is a program where a language model decides which steps to take and which tools
 to call to reach a goal, rather than following fixed code (note: general knowledge, not from a source).
+The models themselves — how they're trained to follow instructions — are mapped in [[large-language-models]].
 This page maps how agents are built, tested, shipped and run. ⬜ = no page yet (add a source!).
 
 ## 1. Agents in software delivery

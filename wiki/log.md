@@ -40,3 +40,4 @@ Append-only. One line per event. Prefixes: INGEST, ASK, LINT, SCHEMA, INBOX, REP
 2026-11-29 REPORT reports/2026-11-29.md
 2026-12-06 LINT 0 issues from lint.py; 2 weak pages, 4 possibly stale agent pages, 3 terms without pages reported (no changes since last week)
 2026-12-06 REPORT reports/2026-12-06.md
+2026-12-09 INGEST raw/articles/2026-12-09-introducing-flan.md → +5 pages (source, 3 concepts, topic large-language-models), ~2 updated

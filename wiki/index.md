@@ -5,6 +5,7 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 ## Topics
 - [[ai-agents]] — map of AI agent concepts: building, testing, deploying, governing agents
 - [[devops]] — map of DevOps & infrastructure: IaC, Terraform, environments, delivery
+- [[large-language-models]] — map of LLM training and use: fine-tuning, instruction tuning, prompting
 - [[system-design]] — map of all system design concepts, with learning order
 
 ## Concepts
@@ -26,9 +27,11 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[copy-on-write]] — share data on copy, duplicate a block only when written; cheap forks and snapshots
 - [[differential-testing]] — run random inputs through production code and a reference model; flag disagreements
 - [[ephemeral-environment]] — short-lived VM with every service, rebuilt from scratch often; lets agents test end to end
+- [[fine-tuning]] — extra training of a pretrained model on labelled data for one task
 - [[eventual-consistency]] — copies may briefly disagree but converge; chosen for availability
 - [[formal-verification]] — mathematically prove code meets its spec for all inputs; humans own spec, machines own proof
 - [[graph-data-model]] — data as typed nodes (objects) and edges (associations)
+- [[instruction-tuning]] — fine-tune on many tasks phrased as instructions; generalises to unseen tasks (FLAN)
 - [[infrastructure-as-code]] — infra defined in versioned text files; declarative, reviewable, less drift
 - [[grounding]] — tie every agent claim to fetched data; deterministic tools, model only narrates
 - [[long-running-agent]] — agent working for hours/days: durable runtime, inboxes, forkable history, checkpointed sandboxes
@@ -43,6 +46,7 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[software-factory]] — repeatable, measurable software delivery loop; agent-native version uses coding agents
 - [[terraform]] — HashiCorp's multi-cloud IaC tool: core, providers, state file, modules, plan/apply
 - [[tao]] — Facebook's sharded, cache-first graph store (case study)
+- [[zero-shot-prompting]] — do a task from the prompt alone (zero or few examples); needs prompt engineering
 
 ## Comparisons
 - [[adlc-vs-sdlc]] — agent lifecycle (probabilistic, context + evals) vs classic software lifecycle (deterministic code)
@@ -68,3 +72,4 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[anatomy-of-effective-commerce-agents]] — Claude Platform guide: one model + skills + tools, caching, memory, safety in code, evals (2026)
 - [[ai-native-sdlc-playbook]] — Anthropic playbook: code no longer the bottleneck; six-stage agent-run SDLC with human gates (2026)
 - [[mcpcurl-readme]] — GitHub's mcpcurl: curl-like CLI that builds commands from an MCP server's tool schema (2026)
+- [[introducing-flan]] — Google Research blog: FLAN and instruction tuning; beats zero-shot GPT-3 on 20/25 tasks (2021)
