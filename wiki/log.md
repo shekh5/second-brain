@@ -44,3 +44,5 @@ Append-only. One line per event. Prefixes: INGEST, ASK, LINT, SCHEMA, INBOX, REP
 2026-12-09 INBOX processed=1 failed=0
 2026-12-13 LINT 0 issues from lint.py; 2 weak pages, 4 possibly stale agent pages, 3 terms without pages reported
 2026-12-13 REPORT reports/2026-12-13.md
+2026-12-20 LINT 0 issues from lint.py; 2 weak pages, 4 possibly stale agent pages, 3 terms without pages reported (no changes since last week)
+2026-12-20 REPORT reports/2026-12-20.md
