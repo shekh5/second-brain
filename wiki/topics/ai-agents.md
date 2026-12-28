@@ -19,6 +19,9 @@ This page maps how agents are built, tested, shipped and run. ⬜ = no page yet 
 - [[ephemeral-environment]] — throw-away VMs with every service, rebuilt often, so agents can test their own work
 - [[formal-verification]] — prove agent-written code meets a human-owned spec (Lean, Verus, kernels)
 - [[differential-testing]] — compare production code with a reference model on millions of random inputs
+- [[deterministic-guardrail]] — turn every agent correction into a lint rule/type/boundary, not a prose rule (trust pyramid)
+- [[runtime-verification]] — the agent runs the app itself and hands back videos/screenshots
+- [[property-based-testing]] — state a property, let a tool generate inputs to break it
 
 ## 2. The agent development lifecycle
 - [[agent-development-lifecycle]] — build → test → deploy → monitor, then iterate; governance around it
@@ -65,5 +68,8 @@ This page maps how agents are built, tested, shipped and run. ⬜ = no page yet 
 18. [[ephemeral-environment]]
 19. [[formal-verification]] — how to trust what the factory produces
 20. [[differential-testing]]
-21. [[recursive-self-improvement]] — after harness + evaluation make sense
-22. [[self-improvement-memory]]
+21. [[deterministic-guardrail]] — build these foundations before a factory
+22. [[runtime-verification]]
+23. [[property-based-testing]]
+24. [[recursive-self-improvement]] — after harness + evaluation make sense
+25. [[self-improvement-memory]]

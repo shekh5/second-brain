@@ -25,6 +25,7 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[cdn]] — servers near users that cache static files
 - [[context-engineering]] — build, version and monitor the business context agents reason with
 - [[copy-on-write]] — share data on copy, duplicate a block only when written; cheap forks and snapshots
+- [[deterministic-guardrail]] — enforce agent rules in code (lint, types, architecture), not prose; the inverse trust pyramid
 - [[differential-testing]] — run random inputs through production code and a reference model; flag disagreements
 - [[ephemeral-environment]] — short-lived VM with every service, rebuilt from scratch often; lets agents test end to end
 - [[fine-tuning]] — extra training of a pretrained model on labelled data for one task
@@ -37,10 +38,12 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[long-running-agent]] — agent working for hours/days: durable runtime, inboxes, forkable history, checkpointed sandboxes
 - [[model-context-protocol]] — MCP: open standard for agents to discover and call tools on MCP servers via JSON-RPC
 - [[opentofu]] — open-source Linux Foundation fork of Terraform; drop-in, adds state encryption
+- [[property-based-testing]] — state a property; a tool generates random inputs to break it (e.g. Bombadil for UIs)
 - [[prompt-caching]] — reuse the processed, byte-identical prompt prefix; stable first, volatile last
 - [[prompt-injection]] — attack via instructions hidden in text an agent reads; defences
 - [[recursive-self-improvement]] — LLM loop that proposes, tests and keeps agent-harness edits; continual RSI across model/benchmark changes
 - [[replication]] — copies of data across servers/regions; primary/secondary
+- [[runtime-verification]] — agent runs the app with real debugging tools, feature map, returns video/screenshot evidence
 - [[self-improvement-memory]] — SIM: optimizer's record of problems, edits, rationale, predicted vs observed outcomes
 - [[sharding]] — splitting data across many servers; hot spots, rebalancing
 - [[software-factory]] — repeatable, measurable software delivery loop; agent-native version uses coding agents
@@ -72,4 +75,5 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[anatomy-of-effective-commerce-agents]] — Claude Platform guide: one model + skills + tools, caching, memory, safety in code, evals (2026)
 - [[ai-native-sdlc-playbook]] — Anthropic playbook: code no longer the bottleneck; six-stage agent-run SDLC with human gates (2026)
 - [[mcpcurl-readme]] — GitHub's mcpcurl: curl-like CLI that builds commands from an MCP server's tool schema (2026)
+- [[turning-slop-into-gold]] — "Potato" talk: trust pyramid, lint rules over prose, verification, ~11k PRs/month at 0.5% reverts (2026)
 - [[introducing-flan]] — Google Research blog: FLAN and instruction tuning; beats zero-shot GPT-3 on 20/25 tasks (2021)

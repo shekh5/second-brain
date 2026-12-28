@@ -1,9 +1,9 @@
 ---
 type: concept
 tags: [ai-agents, formal-verification, testing, software-engineering]
-sources: [lean4-formal-verification-for-engineers]
+sources: [lean4-formal-verification-for-engineers, turning-slop-into-gold]
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-28
 ---
 
 # Formal verification
@@ -36,7 +36,14 @@ must be true before) and *postconditions* (what must be true after) this way; th
 checked at build time and erased at runtime. **Aeneas** instead translates Rust into Lean so it can
 be proved with tactics (src: [[lean4-formal-verification-for-engineers]]).
 
+**Model checking (TLA+):** instead of proving code, you describe a system's *design* as a state
+machine and a model checker explores every reachable state looking for a broken rule. It's good for
+flows that span many devices or services (note: general knowledge, not from a source).
+
 ## Why it matters / when to use it
+Formal methods also help you check whether an agent really understood your intent, and reviewing a
+state machine can be easier than reading code (src: [[turning-slop-into-gold]]).
+
 Coding agents create far more code than people can review. An LLM judge is probabilistic, tests
 cover only the inputs someone thought of, and human review doesn't scale; none can say code is
 correct for *every* input (src: [[lean4-formal-verification-for-engineers]]). Formal verification
@@ -57,13 +64,17 @@ Start small: your most critical code, plus one property you understand and care 
 ## Real-world examples
 - **zlib in Lean:** an AI converted the zlib compression library to Lean in about a week and proved the compress/decompress round trip, with 32,000 lines of proof (src: [[lean4-formal-verification-for-engineers]]).
 - **AWS Cedar:** authorization policy language whose meaning is specified in Lean (e.g. "forbid beats permit") while production code is Rust, checked by [[differential-testing]] (src: [[lean4-formal-verification-for-engineers]]).
+- **Desktop agent app ("Turning slop into gold" talk):** TLA+ model-checks major user flows such as notifications across devices and platforms, and Lean proves their custom virtualization library has no flicker or jitter. Found "quite a few bugs", but "not a silver bullet": one more layer (src: [[turning-slop-into-gold]]).
 - **AWS Strata:** work-in-progress shared core in Lean that many languages can be lowered into, so one analysis serves all; today it generates verification conditions for SMT solvers (src: [[lean4-formal-verification-for-engineers]]).
 
 ## Related
 [[differential-testing]] — cheaper cousin: compare code with a model on random inputs instead of proving
 [[agent-evaluation]] — evals score agent behaviour probabilistically; proofs give certainty for code
 [[software-factory]] — formal proofs could be a gate for agent-written patches
+[[property-based-testing]] — random inputs against a property; cheaper than proof
+[[deterministic-guardrail]] — formal verification is layer 3 of the trust pyramid
 [[grounding]] — same idea of "trust the checker, not the model"
 
 ## Sources
 - [[lean4-formal-verification-for-engineers]]
+- [[turning-slop-into-gold]]

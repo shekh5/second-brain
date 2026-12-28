@@ -39,6 +39,7 @@ It also catches bugs when rewriting or optimising code, by comparing old and new
 ## Related
 [[formal-verification]] — provides the trusted model; proof is the stronger guarantee
 [[agent-evaluation]] — another way of checking behaviour against expected results
+[[property-based-testing]] — random inputs too, but checked against a stated property rather than a second implementation
 
 ## Sources
 - [[lean4-formal-verification-for-engineers]]

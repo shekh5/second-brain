@@ -1,9 +1,9 @@
 ---
 type: concept
 tags: [ai-agents, software-engineering, devops]
-sources: [inside-the-software-factory, lean4-formal-verification-for-engineers, cognition-40x-merged-prs, ai-native-sdlc-playbook]
+sources: [inside-the-software-factory, lean4-formal-verification-for-engineers, cognition-40x-merged-prs, ai-native-sdlc-playbook, turning-slop-into-gold]
 created: 2026-11-14
-updated: 2026-11-21
+updated: 2026-12-28
 ---
 
 # Software factory
@@ -49,6 +49,14 @@ The AI-native SDLC playbook frames the factory as Plan → Design → Build → 
 where each stage commits a file (`intent.md`, `spec.md`, `plan.md`…) that the next one reads, and
 the agent can act up to the production gate but never pass it (src: [[ai-native-sdlc-playbook]]). Details: [[ai-native-sdlc]].
 
+### Foundations before the factory
+A talk by "Potato" argues for building trust in the *inner loop* before automating the outer loop:
+"if your inner coding loop produces slop, then automating that loop just produces more slop", and
+costs ever more tokens (src: [[turning-slop-into-gold]]). The order she recommends:
+1. Turn each agent correction into a [[deterministic-guardrail]] (lint rule, type, architecture boundary) and clean up old patterns.
+2. Make verification strong: [[runtime-verification]], [[property-based-testing]], [[formal-verification]].
+3. Only then add the factory: connectors, routines and cloud agents. Example: every release starts a project that fuzzes the whole app, opens a fix PR per bug and auto-merges it (src: [[turning-slop-into-gold]]).
+
 ## Why it matters / when to use it
 When requests, repositories and contributors multiply, delivery must stay dependable. The value
 shows when the next incident improves the process instead of forcing the same investigation
@@ -68,11 +76,13 @@ mistakes into tests or checks; fix broken setup before adding volume (src: [[ins
 
 ## Real-world examples
 - **Cognition:** merged PRs grew 40x in a year while the engineering team grew 2.7x — company-reported, and merged PRs measure volume, not value (src: [[cognition-40x-merged-prs]]).
+- **"Turning slop into gold" talk:** ~11,000 PRs a month to production, a ~0.5% revert rate, a daily stable release, 227 contributors in a month, and app performance *improved*. Speaker-reported (src: [[turning-slop-into-gold]]).
 - **History:** Robert Bemer wrote about a software factory at General Electric in the late 1960s; Hitachi opened its Software Works in 1969; Michael Cusumano's 1991 book *Japan's Software Factories* studied the idea (src: [[inside-the-software-factory]]).
 - **Chainguard:** one two-week agent session spanned six repositories and built 80 packages (src: [[inside-the-software-factory]]).
 - **Groq, Empower, Nav:** report faster features and shorter incident response — self-reported by the vendor's customers, not universal benchmarks (src: [[inside-the-software-factory]]).
 
 ## Related
+[[deterministic-guardrail]] — the foundation to build before the factory
 [[formal-verification]] — proving agent-written code correct, since tests and human review can't keep up with agent throughput (src: [[lean4-formal-verification-for-engineers]])
 [[ai-native-sdlc]] — a stage-by-stage playbook for running delivery with agents
 [[agent-development-lifecycle]] — the same build → test → ship → monitor loop, applied to building agents themselves
@@ -82,3 +92,4 @@ mistakes into tests or checks; fix broken setup before adding volume (src: [[ins
 - [[lean4-formal-verification-for-engineers]]
 - [[cognition-40x-merged-prs]]
 - [[ai-native-sdlc-playbook]]
+- [[turning-slop-into-gold]]
