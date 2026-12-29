@@ -3,7 +3,7 @@ type: concept
 tags: [ai-agents, software-engineering, devops, coding-agents, governance]
 sources: [ai-native-sdlc-playbook, turning-slop-into-gold]
 created: 2026-11-21
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # AI-native SDLC
@@ -39,7 +39,7 @@ the process is redesigned around agents (src: [[ai-native-sdlc-playbook]]).
 **Hooks vs skills:** a *hook* is a script the tooling always runs at a fixed point (e.g. before a
 command or commit) and that can block it — deterministic. A skill is guidance the model may or may
 not follow — advisory (note: general knowledge, not from a source). The playbook puts must-follow
-policy in hooks and admin-managed settings (src: [[ai-native-sdlc-playbook]]). A talk by "Potato" goes further: turn *every* agent correction into a [[deterministic-guardrail]] (lint rule, type, architecture boundary) rather than adding a line to the rules files (src: [[turning-slop-into-gold]]).
+policy in hooks and admin-managed settings (src: [[ai-native-sdlc-playbook]]). Lauren Tan's talk goes further: turn *every* agent correction into a [[deterministic-guardrail]] (lint rule, type, architecture boundary) rather than adding a line to the rules files (src: [[turning-slop-into-gold]]).
 
 ## Why it matters / when to use it
 - "Code is no longer the bottleneck": planning, review and deployment are (src: [[ai-native-sdlc-playbook]]).

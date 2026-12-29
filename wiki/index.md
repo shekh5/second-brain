@@ -75,5 +75,5 @@ Catalogue of every wiki page. Claude reads this first when answering questions.
 - [[anatomy-of-effective-commerce-agents]] — Claude Platform guide: one model + skills + tools, caching, memory, safety in code, evals (2026)
 - [[ai-native-sdlc-playbook]] — Anthropic playbook: code no longer the bottleneck; six-stage agent-run SDLC with human gates (2026)
 - [[mcpcurl-readme]] — GitHub's mcpcurl: curl-like CLI that builds commands from an MCP server's tool schema (2026)
-- [[turning-slop-into-gold]] — "Potato" talk: trust pyramid, lint rules over prose, verification, ~11k PRs/month at 0.5% reverts (2026)
+- [[turning-slop-into-gold]] — Lauren Tan, "All Code Is Slop (Except Mine)" (AI Engineer): trust pyramid, lint rules over prose, verification, ~11k PRs/month at 0.5% reverts (2026)
 - [[introducing-flan]] — Google Research blog: FLAN and instruction tuning; beats zero-shot GPT-3 on 20/25 tasks (2021)

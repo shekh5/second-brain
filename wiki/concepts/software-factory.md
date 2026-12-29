@@ -3,7 +3,7 @@ type: concept
 tags: [ai-agents, software-engineering, devops]
 sources: [inside-the-software-factory, lean4-formal-verification-for-engineers, cognition-40x-merged-prs, ai-native-sdlc-playbook, turning-slop-into-gold]
 created: 2026-11-14
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Software factory
@@ -50,7 +50,7 @@ where each stage commits a file (`intent.md`, `spec.md`, `plan.md`…) that the 
 the agent can act up to the production gate but never pass it (src: [[ai-native-sdlc-playbook]]). Details: [[ai-native-sdlc]].
 
 ### Foundations before the factory
-A talk by "Potato" argues for building trust in the *inner loop* before automating the outer loop:
+Lauren Tan's talk "All Code Is Slop (Except Mine)" argues for building trust in the *inner loop* before automating the outer loop:
 "if your inner coding loop produces slop, then automating that loop just produces more slop", and
 costs ever more tokens (src: [[turning-slop-into-gold]]). The order she recommends:
 1. Turn each agent correction into a [[deterministic-guardrail]] (lint rule, type, architecture boundary) and clean up old patterns.

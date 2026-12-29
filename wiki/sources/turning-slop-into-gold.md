@@ -3,19 +3,19 @@ type: source
 tags: [ai-agents, software-engineering, coding-agents, testing, formal-verification]
 sources: []
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
-# Turning slop into gold — "Potato" (Lauren)
+# All Code Is Slop (Except Mine) — Lauren Tan
 
 - **Raw file:** `raw/notes/2026-12-28-turning-slop-into-gold.md`
-- **Author / origin:** "Potato" (also known as Lauren), engineer on a desktop agent app transcribed as "Graphbot" (spelling varies in the auto-transcript). Conference talk, ~17 min; transcript pasted by the owner, no URL.
+- **Author / origin:** Lauren Tan (nicknamed "Potato"), AI Engineer conference talk, ~17 min. Video: https://www.youtube.com/watch?v=O_zcc6Xl12g (YouTube title: "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI", channel "AI Engineer"). Transcript pasted by the owner; the URL was added on 2026-12-29. The video's first chapter is titled "Turning slop into gold".
 - **Ingested:** 2026-12-28
 
 > **Transcript fixes:** this is an auto-transcript. "ploy requests" = pull requests, "lit rules" =
 > lint rules, "agents.mmd" = `AGENTS.md`, "TA plus" = TLA+, "lean" = Lean, "use effect" = React's
-> `useEffect`, "jen/jank" = UI stutter. The product name and the speaker's employer are unclear
-> in the transcript, so they are not stated here as fact.
+> `useEffect`, "jen/jank" = UI stutter. The product she works on is spelled several ways in the
+> auto-transcript ("Graphbot", "Grokbot"…), so its exact name isn't stated here as fact.
 
 ## Summary
 With agents, anyone can be a "coding machine": the speaker shipped 3,000 PRs in one month. The real
@@ -101,4 +101,4 @@ automating with a software factory, or the factory just produces more slop.
 - All numbers (3,000 and 11,000 PRs a month, 0.5% reverts, 227 contributors) are the speaker's own and can't be checked. PR count measures volume, not value (same caveat as [[cognition-40x-merged-prs]]).
 - The "70% of tokens on verification" figure is second-hand, from a tweet.
 - Banning ~99% of comments is a strong position. Which 1% survive, and how is it enforced?
-- Find the talk's URL, slides and the Bombadil library to add as sources.
+- Find the talk's slides and the Bombadil library to add as sources.
