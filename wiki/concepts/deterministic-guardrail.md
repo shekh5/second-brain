@@ -57,6 +57,7 @@ truly need judgment (src: [[turning-slop-into-gold]]).
 - **Context through directory structure:** `electron/main` and `electron/renderer` folders, with imports between them blocked by lint and a dependency-graph analyzer. This prevents main-thread code causing UI jank (src: [[turning-slop-into-gold]]).
 - **No comments:** ~99% of code comments banned because they go stale and give agents an escape hatch; lint messages replace them (src: [[turning-slop-into-gold]]).
 - **Hooks as gates:** must-follow policy goes in hooks and admin-managed settings (src: [[ai-native-sdlc-playbook]]).
+- This repo has a `slop-to-gold` skill (`.claude/skills/slop-to-gold/SKILL.md`) that runs this loop on coding projects (note: general knowledge, not from a source).
 - In this wiki, `scripts/lint.py` checks links and the index mechanically instead of trusting Claude to remember (note: general knowledge, not from a source).
 
 ## Related
