@@ -52,3 +52,4 @@ Append-only. One line per event. Prefixes: INGEST, ASK, LINT, SCHEMA, INBOX, REP
 2026-12-29 UPDATE sources/turning-slop-into-gold: added video URL, speaker Lauren Tan, talk title
 2026-12-29 SCHEMA added slop-to-gold skill (trust ladder: correction → guardrail, repo slop audit, evidence before merge)
 2026-12-29 SCHEMA slop-to-gold skill v2: follows the talk's 5 ideas; new-project mode, GUARDRAILS.md log, self-review mode, tested TS/Python baselines
+2026-12-29 SCHEMA slop-to-gold: merged helper files into a single SKILL.md

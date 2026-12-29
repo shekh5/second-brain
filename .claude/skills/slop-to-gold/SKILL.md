@@ -59,20 +59,36 @@ Run when a project is new or nearly empty (also "set up this repo", "start a pro
 1. **Foundation (layer 1).** Agree a folder layout with explicit boundaries, e.g. `src/client` vs
    `src/server`, or `app/api` → `app/services` → `app/db`. Write it as a 5-line tree in `ARCHITECTURE.md`.
    Prefer simple, hard-to-misuse internal APIs over flexible ones.
-2. **Guardrails (layer 2).** Add the tested baseline for the stack from
-   `references/stack-baselines.md`: strict types, no `any`/blanket ignores, unused-disable
+2. **Guardrails (layer 2).** Strict types, no `any` or blanket ignores, unused-disable
    detection, and **boundary rules that match the folder layout**. Don't pre-ban things nobody
-   has got wrong yet (that's over-learning).
+   has got wrong yet (that's over-learning). Baseline per stack:
+   - **TypeScript:** `tsc --strict` (+ `noUncheckedIndexedAccess`); ESLint 9 with `typescript-eslint`
+     strict, `no-explicit-any`, `ban-ts-comment`, `reportUnusedDisableDirectives: "error"`, and
+     `no-restricted-imports` per folder (e.g. `src/client/**` can't import `**/server/**`, with the
+     message "call the API instead").
+   - **Python:** Ruff with `E,F,I,B,UP,TID,PGH,T20` (TID251 `banned-api` for wrapped libraries),
+     `mypy --strict`, and `import-linter` forbidden contracts for layer boundaries (`app.api` ✗→ `app.db`).
 3. **Verification (layer 3).** One command each: `lint`, `typecheck`, `test`; plus a smoke test
    that starts the app, and for UI a Playwright screenshot script. Wire all of them into CI or a
    pre-commit hook. **Show each check failing on a bad example, then passing.**
-4. **Written rules (layer 4).** Add the short block from `templates/AGENTS-snippet.md` to the
-   project's `CLAUDE.md` or `AGENTS.md`. It points at the checks instead of repeating rules.
-5. **Memory.** Copy `templates/GUARDRAILS.md` to the project root. This log is how the project
-   gets better over time (see Mode D).
-6. **Make it travel.** Copy this skill folder into the project's `.claude/skills/slop-to-gold/`
-   so every future session in that repo has it.
-7. **Report** what was added per layer, with the fail→pass proof, then commit.
+4. **Written rules (layer 4).** Add this short block to the project's `CLAUDE.md` or `AGENTS.md`
+   (it points at the checks instead of repeating rules):
+   ```
+   ## Keeping slop out
+   - Boundaries: see ARCHITECTURE.md. Lint enforces them; fix the root cause, don't suppress.
+   - Before "done": run lint, typecheck, test and paste the output. UI changes: attach a screenshot.
+   - No comments that justify a shortcut. If the right fix is hard, stop and ask.
+   - When corrected, use the slop-to-gold skill (Mode A) and log it in GUARDRAILS.md.
+   ```
+5. **Memory.** Create `GUARDRAILS.md` in the project root. This log is how the project gets
+   better over time (see Mode D):
+   ```
+   # Guardrails log
+   Layers: 1 Foundation · 2 Guardrail · 3 Verification · 4 Written rule
+   | Date | Mistake (pattern) | Layer | Guardrail (file / rule id) | Old copies | Proof fail→pass | Times seen |
+   |---|---|---|---|---|---|---|
+   ```
+6. **Report** what was added per layer, with the fail→pass proof, then commit.
 
 ## Mode A — The user corrected you (every time)
 1. **Fix the instance** at the root cause, not with a patch around it.
@@ -107,9 +123,8 @@ Run when asked, weekly, or whenever `GUARDRAILS.md` gets 5+ new rows.
 1. **Promote prose:** every row still at layer 4, try again to move it to 1–3.
 2. **Repeats:** any mistake logged twice means its guardrail is too weak. Strengthen it.
 3. **Prune:** delete prose lines in `AGENTS.md`/`CLAUDE.md` that a check now enforces; point to the check.
-4. **Cross-project lessons:** if a guardrail would help *every* project on that stack, propose
-   adding it to `references/stack-baselines.md` in the master copy of this skill
-   (`shekh5/second-brain`, `.claude/skills/slop-to-gold/`) so the next new project starts with it.
+4. **Cross-project lessons:** if a guardrail would help *every* project on that stack, tell the
+   user so it can be added to this skill's Mode 0 baseline and the next new project starts with it.
 
 ## Rules for yourself while coding
 - **Never write a comment to justify a shortcut.** If the right fix is hard, stop and say so.
