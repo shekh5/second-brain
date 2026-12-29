@@ -71,16 +71,7 @@ Run when a project is new or nearly empty (also "set up this repo", "start a pro
 3. **Verification (layer 3).** One command each: `lint`, `typecheck`, `test`; plus a smoke test
    that starts the app, and for UI a Playwright screenshot script. Wire all of them into CI or a
    pre-commit hook. **Show each check failing on a bad example, then passing.**
-4. **Written rules (layer 4).** Add this short block to the project's `CLAUDE.md` or `AGENTS.md`
-   (it points at the checks instead of repeating rules):
-   ```
-   ## Keeping slop out
-   - Boundaries: see ARCHITECTURE.md. Lint enforces them; fix the root cause, don't suppress.
-   - Before "done": run lint, typecheck, test and paste the output. UI changes: attach a screenshot.
-   - No comments that justify a shortcut. If the right fix is hard, stop and ask.
-   - When corrected, use the slop-to-gold skill (Mode A) and log it in GUARDRAILS.md.
-   ```
-5. **Memory.** Create `GUARDRAILS.md` in the project root. This log is how the project gets
+4. **Memory.** Create `GUARDRAILS.md` in the project root. This log is how the project gets
    better over time (see Mode D):
    ```
    # Guardrails log
@@ -88,7 +79,7 @@ Run when a project is new or nearly empty (also "set up this repo", "start a pro
    | Date | Mistake (pattern) | Layer | Guardrail (file / rule id) | Old copies | Proof fail→pass | Times seen |
    |---|---|---|---|---|---|---|
    ```
-6. **Report** what was added per layer, with the fail→pass proof, then commit.
+5. **Report** what was added per layer, with the fail→pass proof, then commit.
 
 ## Mode A — The user corrected you (every time)
 1. **Fix the instance** at the root cause, not with a patch around it.
@@ -112,7 +103,7 @@ If only layer 4 (prose) is possible, say why in one sentence.
    - prose rules in `AGENTS.md`/`CLAUDE.md`/comments that **could be a check**
    - missing basics: no strict types, no lint in CI, no boundary rules, no smoke test
 2. Prioritise by copies × damage. For each top item give the layer, the exact check and the clean-up size.
-3. Add small, safe guardrails now; ask before big refactors. Start `GUARDRAILS.md` if missing.
+3. Add small, safe guardrails now; ask before big refactors. Never edit `CLAUDE.md`/`AGENTS.md`; only suggest changes. Start `GUARDRAILS.md` if missing.
 
 ## Mode C — Before merging agent-written work
 Done means **evidence**: passing lint/type/test output pasted, a screenshot or recording for UI
@@ -122,7 +113,7 @@ changes, and for a bug fix a test that failed before and passes after. No eviden
 Run when asked, weekly, or whenever `GUARDRAILS.md` gets 5+ new rows.
 1. **Promote prose:** every row still at layer 4, try again to move it to 1–3.
 2. **Repeats:** any mistake logged twice means its guardrail is too weak. Strengthen it.
-3. **Prune:** delete prose lines in `AGENTS.md`/`CLAUDE.md` that a check now enforces; point to the check.
+3. **Prune:** list prose lines in `AGENTS.md`/`CLAUDE.md` that a check now enforces, and suggest removing them. Don't edit those files yourself.
 4. **Cross-project lessons:** if a guardrail would help *every* project on that stack, tell the
    user so it can be added to this skill's Mode 0 baseline and the next new project starts with it.
 
