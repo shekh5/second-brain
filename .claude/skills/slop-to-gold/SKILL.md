@@ -5,9 +5,6 @@ description: Keep AI slop out of a codebase using Lauren Tan's talk "All Code Is
 
 # Slop to gold
 
-Source: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer, https://www.youtube.com/watch?v=O_zcc6Xl12g
-(wiki: `wiki/sources/turning-slop-into-gold.md`, `wiki/concepts/deterministic-guardrail.md`).
-
 > Don't just tell the AI to write better code. Build a workspace where the AI can't easily make
 > mistakes, and make every mistake it does make impossible to repeat.
 
@@ -24,6 +21,18 @@ Spend the most effort where checks are **deterministic**, and the least on prose
   └──────────────────────────┘
 ```
 Fix every problem at the **lowest layer number that can express it** (1 beats 2 beats 3 beats 4).
+
+**Examples per layer:**
+
+| Layer | General example | Running example: "show a country's capital" (`getCapital`) |
+|---|---|---|
+| **1. Foundation** | A risky API (React `useEffect`) is wrapped in one safe helper; product code can't touch the raw one. Client and server live in separate folders. | `getCapital(code: CountryCode)` takes an ISO code type (`"IN" \| "US" \| …`), not free text, so `"india"`, `"Bharat"` and typos can't even be passed in. All capitals live in one data file `countries.json`; nobody types a capital inline. |
+| **2. Guardrails** | Lint blocks `src/client` from importing `src/server`, with the message "call the API instead". Type checker rejects `any`. | The type checker rejects `getCapital("India")`. A lint rule blocks importing `countries.json` from anywhere except the `countries/` module, with the message "use getCapital(), don't read the raw data". |
+| **3. Verification** | Unit/e2e tests pass, plus a Playwright screenshot of the page. A bug fix comes with a test that failed before. | Test that every country in the data has a non-empty capital; spot-check `getCapital("IN") === "New Delhi"`; screenshot of the UI showing it. |
+| **4. Written rules** | `AGENTS.md`: "Prefer small, focused PRs." Taste and judgment that no check can decide. | `AGENTS.md`: "Some countries have more than one capital (South Africa: Pretoria, Cape Town, Bloemfontein; Bolivia: Sucre and La Paz). Show the main one and mention the others." This is a judgment call, so prose is fine. |
+
+Notice the pattern: in the running example, layers 1–2 make wrong input **impossible**, layer 3
+**proves** the right answer, and only the genuinely fuzzy case is left to prose.
 
 ### 2. The codebase is a garden
 Agents copy whatever looks like the established pattern. One hack left in the repo gets copied
